@@ -1,6 +1,6 @@
 ---
 name: thinker-worker
-description: Delegate bounded work to child agents from Claude Code or Codex - native subagents, or Codex, Claude, the local OMP agent or Gemini through agy started as a separate process. Gives the four roles, the brief template, the role paragraphs to paste, model and effort guidance, the runner commands, and a reader that shows which model and effort each native child ran. Use at a session's first delegation (standing instructions count). Work a few tool calls settle stays inline.
+description: Delegate bounded work to child agents from Claude Code, Codex, or Antigravity - native subagents, or Codex, Claude, the local OMP agent or Gemini through agy started as a separate process. Gives the four roles, the brief template, the role paragraphs to paste, model and effort guidance, the runner commands, and a reader that shows which model and effort each native child ran. Use at a session's first delegation (standing instructions count). Work a few tool calls settle stays inline.
 ---
 
 # Thinker/worker
@@ -77,7 +77,7 @@ For a model the native tool cannot start (a Codex model from Claude Code, a Clau
 python "${CLAUDE_SKILL_DIR}/scripts/tw.py" <codex|claude|omp|agy> --brief-file <brief.md> --cd <repo or scratch dir> --model <id> --effort <effort>
 ```
 
-The brief goes to the tool on stdin, verbatim. The command waits and prints one JSON line: `model` (the model that ran, where the tool reports it), `effort`, `session_id`, `last_message` (path of the closing message; the deliverable is wherever the brief put it), `completed`, `exit_code`, `timed_out`, `usage`. The same line is appended to `~/.thinker-worker/log.jsonl`; each run's events, stderr and closing message stay in `~/.thinker-worker/<tool>/<run_id>/`. From Codex, the skill folder is `~/.codex/skills/thinker-worker`.
+The brief goes to the tool on stdin, verbatim. The command waits and prints one JSON line: `model` (the model that ran, where the tool reports it), `effort`, `session_id`, `last_message` (path of the closing message; the deliverable is wherever the brief put it), `completed`, `exit_code`, `timed_out`, `usage`. The same line is appended to `~/.thinker-worker/log.jsonl`; each run's events, stderr and closing message stay in `~/.thinker-worker/<tool>/<run_id>/`. From Codex, the skill folder is `~/.codex/skills/thinker-worker`. From Antigravity (where `CLAUDE_SKILL_DIR` is unset), invoke `scripts/tw.py` next to the `SKILL.md` path listed in `<skills>`.
 
 - `--timeout` is seconds per attempt, default 7200 (two hours) for every runner.
 - `--mode` overrides the permission default: Codex full access (`danger-full-access`, passed as `--sandbox`), Claude `bypassPermissions` (`claude -p` cannot answer a permission prompt), agy `--dangerously-skip-permissions`, OMP its own approval policy.
