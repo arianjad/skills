@@ -36,11 +36,11 @@ Don't use B&C for:
 
 ## How to consult
 
-PDF tools: `mcp__pdf-mcp__pdf_search` (exact / FTS5), `mcp__pdf-mcp__pdf_semantic_search` (concept), `mcp__pdf-mcp__pdf_read_pages` (range).
+PDF tools: `mcp__pdf-mcp__pdf_search` (`mode: keyword` for exact / FTS5 terms, `semantic` for concepts), `mcp__pdf-mcp__pdf_read_pages` (range).
 
 Workflow:
 1. Map the topic to a chapter using the table below.
-2. Run `pdf_search` with a precise term: an operator name, equation phrase, "case (a)", "Λ-doubling". If exact terms miss, fall back to `pdf_semantic_search`. **Use Λ as Unicode**, not "Lambda" — FTS5 indexes the literal character.
+2. Run `pdf_search` with a precise term: an operator name, equation phrase, "case (a)", "Λ-doubling". If exact terms miss, fall back to `pdf_search` with `mode: semantic`. **Use Λ as Unicode**, not "Lambda" — FTS5 indexes the literal character.
 3. **Read the top ~5 hits**, not just the first. The first hit is often a passing reference; the authoritative derivation usually sits in a different chapter. Scan the `excerpt` field of each match to identify which is the operator definition, which is the case-reduction, and which is a worked example.
 4. For each strong hit, read **2–4 pages on either side** with `pdf_read_pages` (e.g. `689-693`, not just `691`). Equations reference earlier definitions; sign conventions are stated paragraphs before the equation; assumptions about Λ, Σ, Ω being signed quantities live in surrounding text.
 5. **Triangulate across chapters** when relevant: operator form (Ch 4 / Ch 7) ↔ case-(a) matrix elements (Ch 5) ↔ molecule-specific worked example (Ch 9–11). If two hits give superficially different forms, find the transformation that connects them rather than picking one.
